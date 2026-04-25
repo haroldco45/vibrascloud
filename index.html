@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibras Cloud HM - Gestión Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <nav class="bg-blue-700 text-white p-4 shadow-lg flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <i class="fas fa-cloud-upload-alt text-2xl"></i>
+            <h1 class="text-xl font-bold tracking-tight">Vibras Cloud HM</h1>
+        </div>
+        <div class="text-sm font-light italic">Powered by Vibras Positivas</div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto p-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="glass p-6 rounded-2xl shadow-sm text-center">
+                <i class="fas fa-folder-open text-blue-500 text-3xl mb-2"></i>
+                <h3 class="font-semibold">Archivos</h3>
+                <p class="text-2xl font-bold">128</p>
+            </div>
+            <div class="glass p-6 rounded-2xl shadow-sm text-center">
+                <i class="fas fa-database text-green-500 text-3xl mb-2"></i>
+                <h3 class="font-semibold">Almacenamiento</h3>
+                <p class="text-2xl font-bold">1.2 GB</p>
+            </div>
+            <div class="glass p-6 rounded-2xl shadow-sm text-center">
+                <i class="fas fa-share-alt text-purple-500 text-3xl mb-2"></i>
+                <h3 class="font-semibold">Compartidos</h3>
+                <p class="text-2xl font-bold">14</p>
+            </div>
+        </div>
+
+        <div class="border-2 border-dashed border-blue-300 rounded-3xl p-10 text-center bg-blue-50 hover:bg-blue-100 transition-all cursor-pointer mb-8">
+            <input type="file" id="fileInput" class="hidden">
+            <label for="fileInput" class="cursor-pointer">
+                <i class="fas fa-cloud-upload-alt text-5xl text-blue-400 mb-4"></i>
+                <p class="text-lg text-blue-700 font-medium">Arrastra tus archivos o haz clic para subir</p>
+                <p class="text-sm text-gray-500">Sincronización segura con Vibras Positivas HM</p>
+            </label>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <div class="p-4 border-b font-bold bg-gray-100">Archivos Recientes</div>
+            <ul class="divide-y divide-gray-100">
+                <li class="p-4 flex justify-between items-center hover:bg-gray-50">
+                    <div class="flex items-center gap-3">
+                        <i class="far fa-file-pdf text-red-500 text-xl"></i>
+                        <span>Reporte_Ventas_Distrileco.pdf</span>
+                    </div>
+                    <button class="text-gray-400 hover:text-blue-600"><i class="fas fa-download"></i></button>
+                </li>
+                <li class="p-4 flex justify-between items-center hover:bg-gray-50">
+                    <div class="flex items-center gap-3">
+                        <i class="far fa-file-excel text-green-600 text-xl"></i>
+                        <span>Inventario_Superarroz.xlsx</span>
+                    </div>
+                    <button class="text-gray-400 hover:text-blue-600"><i class="fas fa-download"></i></button>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="mt-10 p-6 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 Vibras Positivas HM. Todos los derechos reservados.</p>
+        <p>Desarrollado en Caucasia, Antioquia.</p>
+    </footer>
+
+    <script>
+        // Lógica básica para simular la carga
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const fileName = e.target.files[0].name;
+            alert('Subiendo "' + fileName + '" a la nube de Vibras Positivas HM...');
+        });
+    </script>
+</body>
+</html>
