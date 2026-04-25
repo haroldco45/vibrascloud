@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vibras Cloud HM - Gestión Inteligente</title>
+    <title>Vibras Cloud HM - Gestión de Archivos</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -12,78 +12,159 @@
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
+        .file-entry {
+            animation: slideIn 0.4s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
+<body class="bg-slate-50 text-gray-800 font-sans min-h-screen flex flex-col">
 
-    <nav class="bg-blue-700 text-white p-4 shadow-lg flex justify-between items-center">
-        <div class="flex items-center gap-2">
-            <i class="fas fa-cloud-upload-alt text-2xl"></i>
-            <h1 class="text-xl font-bold tracking-tight">Vibras Cloud HM</h1>
+    <nav class="bg-blue-800 text-white p-4 shadow-xl flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="bg-white p-1 rounded-lg">
+                <i class="fas fa-cloud text-blue-800 text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold leading-none">Vibras Cloud HM</h1>
+                <span class="text-[10px] uppercase tracking-widest opacity-80">Gestión Digital</span>
+            </div>
         </div>
-        <div class="text-sm font-light italic">Powered by Vibras Positivas</div>
+        <div class="hidden md:block text-sm font-light italic opacity-90">
+            Infraestructura de Vibras Positivas HM
+        </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto p-6">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div class="glass p-6 rounded-2xl shadow-sm text-center">
-                <i class="fas fa-folder-open text-blue-500 text-3xl mb-2"></i>
-                <h3 class="font-semibold">Archivos</h3>
-                <p class="text-2xl font-bold">128</p>
+    <main class="flex-grow max-w-5xl mx-auto w-full p-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="glass p-6 rounded-2xl shadow-sm border-l-4 border-blue-500">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-gray-500 text-sm uppercase font-bold">Total Archivos</p>
+                        <h3 id="count-files" class="text-3xl font-black text-gray-700">2</h3>
+                    </div>
+                    <i class="fas fa-file-invoice text-blue-200 text-4xl"></i>
+                </div>
             </div>
-            <div class="glass p-6 rounded-2xl shadow-sm text-center">
-                <i class="fas fa-database text-green-500 text-3xl mb-2"></i>
-                <h3 class="font-semibold">Almacenamiento</h3>
-                <p class="text-2xl font-bold">1.2 GB</p>
+            <div class="glass p-6 rounded-2xl shadow-sm border-l-4 border-green-500">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-gray-500 text-sm uppercase font-bold">Uso de Red</p>
+                        <h3 class="text-3xl font-black text-gray-700">98%</h3>
+                    </div>
+                    <i class="fas fa-network-wired text-green-200 text-4xl"></i>
+                </div>
             </div>
-            <div class="glass p-6 rounded-2xl shadow-sm text-center">
-                <i class="fas fa-share-alt text-purple-500 text-3xl mb-2"></i>
-                <h3 class="font-semibold">Compartidos</h3>
-                <p class="text-2xl font-bold">14</p>
+            <div class="glass p-6 rounded-2xl shadow-sm border-l-4 border-orange-500">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-gray-500 text-sm uppercase font-bold">Seguridad</p>
+                        <h3 class="text-3xl font-black text-gray-700">SSL</h3>
+                    </div>
+                    <i class="fas fa-shield-alt text-orange-200 text-4xl"></i>
+                </div>
             </div>
         </div>
 
-        <div class="border-2 border-dashed border-blue-300 rounded-3xl p-10 text-center bg-blue-50 hover:bg-blue-100 transition-all cursor-pointer mb-8">
-            <input type="file" id="fileInput" class="hidden">
-            <label for="fileInput" class="cursor-pointer">
-                <i class="fas fa-cloud-upload-alt text-5xl text-blue-400 mb-4"></i>
-                <p class="text-lg text-blue-700 font-medium">Arrastra tus archivos o haz clic para subir</p>
-                <p class="text-sm text-gray-500">Sincronización segura con Vibras Positivas HM</p>
-            </label>
+        <div class="group relative border-2 border-dashed border-blue-300 rounded-3xl p-12 text-center bg-white hover:bg-blue-50 transition-all duration-300 mb-10 shadow-inner">
+            <input type="file" id="fileInput" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+            <div id="drop-area">
+                <i class="fas fa-cloud-arrow-up text-6xl text-blue-500 mb-4 group-hover:scale-110 transition-transform"></i>
+                <p class="text-xl text-blue-900 font-semibold">Arrastra tus archivos aquí</p>
+                <p class="text-sm text-gray-400 mt-2">Sincronización instantánea con el ecosistema Vibras Positivas HM</p>
+            </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
-            <div class="p-4 border-b font-bold bg-gray-100">Archivos Recientes</div>
-            <ul class="divide-y divide-gray-100">
-                <li class="p-4 flex justify-between items-center hover:bg-gray-50">
-                    <div class="flex items-center gap-3">
-                        <i class="far fa-file-pdf text-red-500 text-xl"></i>
-                        <span>Reporte_Ventas_Distrileco.pdf</span>
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+            <div class="px-6 py-4 bg-gray-50 border-b flex justify-between items-center">
+                <h2 class="font-bold text-gray-700 uppercase text-sm tracking-wider">Explorador de Archivos</h2>
+                <span class="bg-blue-100 text-blue-700 text-[10px] px-2 py-1 rounded-full font-bold">CAUCASIA - ANTIOQUIA</span>
+            </div>
+            <ul id="fileList" class="divide-y divide-gray-100">
+                <li class="p-4 flex justify-between items-center hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="far fa-file-pdf text-red-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-700">Estrategia_Distrileco_2026.pdf</p>
+                            <p class="text-xs text-gray-400">1.2 MB • PDF Document</p>
+                        </div>
                     </div>
-                    <button class="text-gray-400 hover:text-blue-600"><i class="fas fa-download"></i></button>
-                </li>
-                <li class="p-4 flex justify-between items-center hover:bg-gray-50">
-                    <div class="flex items-center gap-3">
-                        <i class="far fa-file-excel text-green-600 text-xl"></i>
-                        <span>Inventario_Superarroz.xlsx</span>
-                    </div>
-                    <button class="text-gray-400 hover:text-blue-600"><i class="fas fa-download"></i></button>
+                    <i class="fas fa-ellipsis-v text-gray-300 px-2 cursor-pointer"></i>
                 </li>
             </ul>
         </div>
     </main>
 
-    <footer class="mt-10 p-6 text-center text-gray-500 text-sm">
-        <p>&copy; 2026 Vibras Positivas HM. Todos los derechos reservados.</p>
-        <p>Desarrollado en Caucasia, Antioquia.</p>
+    <footer class="p-8 text-center text-gray-400 text-xs border-t mt-auto bg-white">
+        <p class="mb-2">© 2026 **Vibras Positivas HM**. Todos los derechos de autor reservados.</p>
+        <p class="font-medium text-blue-900/50 uppercase tracking-widest">Tecnología de Vanguardia desde el Bajo Cauca</p>
     </footer>
 
     <script>
-        // Lógica básica para simular la carga
-        document.getElementById('fileInput').addEventListener('change', function(e) {
-            const fileName = e.target.files[0].name;
-            alert('Subiendo "' + fileName + '" a la nube de Vibras Positivas HM...');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const countDisplay = document.getElementById('count-files');
+        let fileCount = 1; // Iniciamos con el archivo de ejemplo
+
+        fileInput.addEventListener('change', function(e) {
+            const files = e.target.files;
+            
+            for (let file of files) {
+                addFileToList(file);
+            }
         });
+
+        function addFileToList(file) {
+            fileCount++;
+            countDisplay.innerText = fileCount;
+
+            // Determinar color e icono por extensión
+            let iconClass = "far fa-file-alt text-gray-500";
+            let bgColor = "bg-gray-100";
+            
+            if(file.type.includes('pdf')) {
+                iconClass = "far fa-file-pdf text-red-600";
+                bgColor = "bg-red-50";
+            } else if(file.type.includes('image')) {
+                iconClass = "far fa-file-image text-purple-600";
+                bgColor = "bg-purple-50";
+            } else if(file.name.includes('xls') || file.name.includes('csv')) {
+                iconClass = "far fa-file-excel text-green-600";
+                bgColor = "bg-green-50";
+            }
+
+            // Crear el elemento HTML
+            const li = document.createElement('li');
+            li.className = "p-4 flex justify-between items-center bg-blue-50/30 file-entry hover:bg-gray-50 transition-colors";
+            
+            li.innerHTML = `
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 ${bgColor} rounded-lg flex items-center justify-center">
+                        <i class="${iconClass} text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-800">${file.name}</p>
+                        <p class="text-[10px] text-blue-600 font-bold uppercase">Procesado por Vibras Positivas HM</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold">SUBIDO</span>
+                    <i class="fas fa-check-circle text-green-500"></i>
+                </div>
+            `;
+
+            // Insertar al inicio de la lista
+            fileList.insertBefore(li, fileList.firstChild);
+
+            // Efecto de éxito en consola
+            console.log(`Archivo ${file.name} integrado al ecosistema Vibras Cloud HM.`);
+        }
     </script>
 </body>
 </html>
